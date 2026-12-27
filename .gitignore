@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Environment variables (NEVER commit secrets!)
+.env
+.env.local
+.env.*.local
+
+# Local dev embedded Postgres data
+.local-pgdata/
+
+# Misc
+.DS_Store
+*.log
+npm-debug.log*
+tsconfig.tsbuildinfo
+next-env.d.ts
+*.mp4
+*.webm

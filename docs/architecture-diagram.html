@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>CloudWise Architecture Diagram</title>
+<style>
+  @page { size: 1600px 960px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1600px;
+    height: 960px;
+    background: #F6F2EA;
+    color: #12262E;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    padding: 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#CFC4B0 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .wrap { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #12262E;
+    padding-bottom: 16px;
+  }
+  .eyebrow {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #C44D2C;
+    font-weight: 700;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    color: #12262E;
+    margin-top: 4px;
+    letter-spacing: -0.02em;
+  }
+  .meta {
+    text-align: right;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: #4E5D63;
+    line-height: 1.55;
+  }
+  .badge-zero {
+    display: inline-block;
+    background: #196752;
+    color: #FFFDF9;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .canvas {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 0;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #CFC4B0;
+    padding-top: 12px;
+    font-size: 12px;
+    color: #4E5D63;
+  }
+  .legend { display: flex; gap: 20px; align-items: center; font-family: Consolas, monospace; font-size: 11.5px; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<div class="dots"></div>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <div class="eyebrow">Cloud Hackathon 2026 · Fundamental Cloud Computing (25VA302) · Problem 2</div>
+      <h1>CloudWise — System &amp; Cloud Architecture</h1>
+    </div>
+    <div class="meta">
+      <div class="badge-zero">ZERO-COST FREE TIER · NO CARD</div><br/>
+      Stack: Next.js 15 · TypeScript · Recharts · PostgreSQL<br/>
+      Stateless PaaS + Serverless Architecture
+    </div>
+  </div>
+
+  <div class="canvas">
+    <svg width="1504" height="720" viewBox="0 0 1504 720" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrowDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#12262E" />
+        </marker>
+        <marker id="arrowPine" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#196752" />
+        </marker>
+        <marker id="arrowTerra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#C44D2C" />
+        </marker>
+        <marker id="arrowOchre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#B27A14" />
+        </marker>
+      </defs>
+
+      <!-- Cloud boundary box: Vercel Hobby -->
+      <rect x="330" y="34" width="690" height="535" rx="18" fill="#FFFDF9" stroke="#12262E" stroke-width="2" stroke-dasharray="10 6" />
+      <rect x="352" y="18" width="290" height="32" rx="6" fill="#12262E" />
+      <text x="366" y="39" fill="#FFFDF9" font-family="Consolas, monospace" font-size="13" font-weight="700">VERCEL HOBBY · PaaS / SERVERLESS</text>
+
+      <!-- Cloud boundary box: Data & External -->
+      <rect x="1080" y="34" width="405" height="535" rx="18" fill="#FBF9F4" stroke="#196752" stroke-width="2" stroke-dasharray="10 6" />
+      <rect x="1102" y="18" width="265" height="32" rx="6" fill="#196752" />
+      <text x="1116" y="39" fill="#FFFDF9" font-family="Consolas, monospace" font-size="13" font-weight="700">MANAGED DBaaS &amp; FREE APIS</text>
+
+      <!-- Users / Browser column -->
+      <rect x="18" y="88" width="250" height="230" rx="14" fill="#FFFDF9" stroke="#C44D2C" stroke-width="2.2" />
+      <rect x="18" y="88" width="250" height="38" rx="12" fill="#C44D2C" />
+      <rect x="18" y="114" width="250" height="12" fill="#C44D2C" />
+      <text x="38" y="113" fill="#FFFDF9" font-family="Consolas, monospace" font-size="12.5" font-weight="700">CLIENTS · BROWSER</text>
+      <text x="38" y="156" fill="#12262E" font-size="16" font-weight="700">Startups / Students</text>
+      <text x="38" y="177" fill="#4E5D63" font-size="12.5">ABES Incubation Cell &amp; CSE 3</text>
+      <line x1="38" y1="194" x2="248" y2="194" stroke="#E2D9C8" stroke-width="1.2" />
+      <text x="38" y="218" fill="#12262E" font-size="14" font-weight="700">Faculty Evaluators</text>
+      <text x="38" y="238" fill="#4E5D63" font-size="12">GET /health · Viva check</text>
+      <text x="38" y="256" fill="#4E5D63" font-size="12">REST curl tests (POST /api/estimate)</text>
+      <rect x="38" y="274" width="210" height="30" rx="6" fill="#FCECE6" stroke="#E8C5B8" />
+      <text x="50" y="294" fill="#A83E21" font-family="Consolas, monospace" font-size="11.5" font-weight="700">Client PDF Export (jsPDF)</text>
+
+      <!-- HTTPS + API Client box -->
+      <rect x="18" y="370" width="250" height="145" rx="14" fill="#EDE6D8" stroke="#1C4E78" stroke-width="1.8" />
+      <text x="38" y="402" fill="#1C4E78" font-family="Consolas, monospace" font-size="11.5" font-weight="700">SAAS · SOURCE &amp; CI/CD</text>
+      <text x="38" y="428" fill="#12262E" font-size="17" font-weight="700">GitHub Public Repo</text>
+      <text x="38" y="450" fill="#4E5D63" font-size="12">VedisVigourous/Cloud-Hackathon</text>
+      <text x="38" y="472" fill="#4E5D63" font-size="12">Auto-builds on push to main</text>
+      <text x="38" y="492" fill="#1C4E78" font-family="Consolas, monospace" font-size="11">VERCEL_GIT_COMMIT_SHA → /health</text>
+
+      <!-- Frontend Edge Layer -->
+      <rect x="366" y="80" width="290" height="448" rx="14" fill="#F6F2EA" stroke="#12262E" stroke-width="1.8" />
+      <rect x="366" y="80" width="290" height="38" rx="12" fill="#12262E" />
+      <rect x="366" y="106" width="290" height="12" fill="#12262E" />
+      <text x="386" y="105" fill="#F3C969" font-family="Consolas, monospace" font-size="12" font-weight="700">EDGE CDN · NEXT.JS APP ROUTER</text>
+
+      <rect x="388" y="138" width="246" height="68" rx="8" fill="#FFFDF9" stroke="#CFC5B4" />
+      <text x="404" y="162" fill="#12262E" font-size="14" font-weight="700">/  Estimator Workbench</text>
+      <text x="404" y="182" fill="#4E5D63" font-size="11.5">Workload form, presets, AI composer</text>
+      <text x="404" y="197" fill="#196752" font-family="Consolas, monospace" font-size="10.5">Recharts · Cost / Elasticity / TCO</text>
+
+      <rect x="388" y="222" width="246" height="64" rx="8" fill="#FFFDF9" stroke="#CFC5B4" />
+      <text x="404" y="246" fill="#12262E" font-size="14" font-weight="700">/scenario/[id]</text>
+      <text x="404" y="266" fill="#4E5D63" font-size="11.5">Permanent shareable URL + PDF</text>
+
+      <rect x="388" y="302" width="246" height="64" rx="8" fill="#FFFDF9" stroke="#CFC5B4" />
+      <text x="404" y="326" fill="#12262E" font-size="14" font-weight="700">/compare</text>
+      <text x="404" y="346" fill="#4E5D63" font-size="11.5">Side-by-side scenario delta audit</text>
+
+      <rect x="388" y="382" width="246" height="64" rx="8" fill="#FFFDF9" stroke="#CFC5B4" />
+      <text x="404" y="406" fill="#12262E" font-size="14" font-weight="700">/how-we-decide</text>
+      <text x="404" y="426" fill="#4E5D63" font-size="11.5">Rule matrix R-D1..R-S4 &amp; rate card</text>
+
+      <rect x="388" y="462" width="246" height="46" rx="8" fill="#FCECE6" stroke="#E5C0B2" />
+      <text x="404" y="489" fill="#A83E21" font-family="Consolas, monospace" font-size="11" font-weight="700">Single Config: cloudwise.config.ts</text>
+
+      <!-- Serverless API Layer -->
+      <rect x="702" y="80" width="286" height="448" rx="14" fill="#F6F2EA" stroke="#1C4E78" stroke-width="1.8" />
+      <rect x="702" y="80" width="286" height="38" rx="12" fill="#1C4E78" />
+      <rect x="702" y="106" width="286" height="12" fill="#1C4E78" />
+      <text x="722" y="105" fill="#FFFDF9" font-family="Consolas, monospace" font-size="12" font-weight="700">STATELESS SERVERLESS API</text>
+
+      <rect x="724" y="138" width="242" height="60" rx="8" fill="#E5F2EE" stroke="#9DC6B8" />
+      <text x="740" y="162" fill="#196752" font-family="Consolas, monospace" font-size="13" font-weight="700">GET /health</text>
+      <text x="740" y="182" fill="#2E5448" font-size="11.5">roll_no, problem: 2, commit, DB status</text>
+
+      <rect x="724" y="212" width="242" height="68" rx="8" fill="#FFFDF9" stroke="#CFC5B4" />
+      <text x="740" y="236" fill="#12262E" font-family="Consolas, monospace" font-size="12.5" font-weight="700">POST /api/estimate</text>
+      <text x="740" y="254" fill="#4E5D63" font-size="11">Zod validation · Cost + Elasticity</text>
+      <text x="740" y="269" fill="#4E5D63" font-size="11">Mixed Optimizer · 60-mo Break-Even</text>
+
+      <rect x="724" y="294" width="242" height="72" rx="8" fill="#FFFDF9" stroke="#CFC5B4" />
+      <text x="740" y="318" fill="#12262E" font-family="Consolas, monospace" font-size="12.5" font-weight="700">/api/scenarios/*</text>
+      <text x="740" y="336" fill="#4E5D63" font-size="11">GET list · POST save · GET/DELETE [id]</text>
+      <text x="740" y="352" fill="#1C4E78" font-family="Consolas, monospace" font-size="10.5">pg.Pool (TLS, pooled)</text>
+
+      <rect x="724" y="380" width="242" height="58" rx="8" fill="#FBF3DF" stroke="#E5D09D" />
+      <text x="740" y="404" fill="#8C5D08" font-family="Consolas, monospace" font-size="12" font-weight="700">POST /api/parse-workload</text>
+      <text x="740" y="422" fill="#6E521C" font-size="11">HF AI API + deterministic NLP fallback</text>
+
+      <rect x="724" y="452" width="242" height="58" rx="8" fill="#FFFDF9" stroke="#CFC5B4" />
+      <text x="740" y="476" fill="#12262E" font-family="Consolas, monospace" font-size="12" font-weight="700">/api/auth/* (Optional)</text>
+      <text x="740" y="494" fill="#4E5D63" font-size="11">HMAC-SHA256 cookie · scrypt hash</text>
+
+      <!-- Managed DB: Neon Postgres -->
+      <rect x="1116" y="102" width="334" height="225" rx="14" fill="#FFFDF9" stroke="#196752" stroke-width="2" />
+      <rect x="1116" y="102" width="334" height="38" rx="12" fill="#196752" />
+      <rect x="1116" y="128" width="334" height="12" fill="#196752" />
+      <text x="1136" y="127" fill="#FFFDF9" font-family="Consolas, monospace" font-size="12" font-weight="700">NEON / SUPABASE POSTGRES · DBaaS</text>
+      <text x="1136" y="168" fill="#12262E" font-size="16" font-weight="700">Serverless PostgreSQL (Free Tier)</text>
+      <text x="1136" y="189" fill="#4E5D63" font-size="12">1 GB storage · Scales to zero · Persistent</text>
+      <rect x="1136" y="206" width="294" height="44" rx="7" fill="#E5F2EE" stroke="#BFD9D0" />
+      <text x="1150" y="226" fill="#12262E" font-family="Consolas, monospace" font-size="12" font-weight="700">TABLE scenarios</text>
+      <text x="1150" y="242" fill="#4E5D63" font-size="10.5">id, slug, name, workload_json, estimate_json</text>
+      <rect x="1136" y="262" width="294" height="44" rx="7" fill="#F6F2EA" stroke="#DDD4C4" />
+      <text x="1150" y="282" fill="#12262E" font-family="Consolas, monospace" font-size="12" font-weight="700">TABLE users</text>
+      <text x="1150" y="298" fill="#4E5D63" font-size="10.5">id, email, role, password_hash (scrypt)</text>
+
+      <!-- Optional AI Router -->
+      <rect x="1116" y="368" width="334" height="145" rx="14" fill="#FFFDF9" stroke="#B27A14" stroke-width="1.8" />
+      <rect x="1116" y="368" width="334" height="36" rx="12" fill="#B27A14" />
+      <rect x="1116" y="392" width="334" height="12" fill="#B27A14" />
+      <text x="1136" y="391" fill="#FFFDF9" font-family="Consolas, monospace" font-size="12" font-weight="700">OPTIONAL AI BONUS · SaaS API</text>
+      <text x="1136" y="432" fill="#12262E" font-size="15.5" font-weight="700">Hugging Face Inference Router</text>
+      <text x="1136" y="454" fill="#4E5D63" font-size="12">Card-free free tier (HF_API_TOKEN env)</text>
+      <text x="1136" y="476" fill="#4E5D63" font-size="12">Translates plain English → 24-hr workload</text>
+      <text x="1136" y="497" fill="#8C5D08" font-family="Consolas, monospace" font-size="11">Graceful local NLP fallback if unset</text>
+
+      <!-- Bottom Scaling Strip -->
+      <rect x="18" y="605" width="1467" height="90" rx="12" fill="#12262E" />
+      <rect x="18" y="605" width="8" height="90" rx="4" fill="#C44D2C" />
+      <text x="48" y="636" fill="#F3C969" font-family="Consolas, monospace" font-size="12" font-weight="700">ELASTICITY AT 800 CONCURRENT USERS &amp; SECURITY INVARIANTS</text>
+      <text x="48" y="661" fill="#FFFDF9" font-size="13.5">1. Edge CDN serves UI/charts/PDF locally  →  2. Stateless API scales horizontally on Vercel  →  3. PgBouncer pooled DATABASE_URL absorbs concurrent DB spikes</text>
+      <text x="48" y="681" fill="#CBD8DC" font-size="12">Zero secrets in Git (.env.example names only)  ·  No ephemeral local disk in production  ·  Object storage not required for Problem 2</text>
+
+      <!-- Connector Arrows -->
+      <!-- Browser -> Edge CDN -->
+      <path d="M 268 188 L 364 188" stroke="#C44D2C" stroke-width="2.5" fill="none" marker-end="url(#arrowTerra)" />
+      <text x="278" y="178" fill="#A83E21" font-family="Consolas, monospace" font-size="11" font-weight="700">HTTPS</text>
+
+      <!-- GitHub -> Vercel -->
+      <path d="M 268 442 L 328 442" stroke="#1C4E78" stroke-width="2.2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrowDark)" />
+      <text x="276" y="432" fill="#1C4E78" font-family="Consolas, monospace" font-size="10.5" font-weight="700">git push</text>
+
+      <!-- Frontend -> API -->
+      <path d="M 656 246 L 700 246" stroke="#12262E" stroke-width="2.2" fill="none" marker-end="url(#arrowDark)" />
+      <path d="M 656 330 L 700 330" stroke="#12262E" stroke-width="2.2" fill="none" marker-end="url(#arrowDark)" />
+      <text x="661" y="238" fill="#4E5D63" font-family="Consolas, monospace" font-size="10">JSON</text>
+
+      <!-- API -> Neon Postgres -->
+      <path d="M 988 326 L 1048 326 L 1048 214 L 1114 214" stroke="#196752" stroke-width="2.5" fill="none" marker-end="url(#arrowPine)" />
+      <path d="M 988 168 L 1114 168" stroke="#196752" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowPine)" />
+      <rect x="1014" y="143" width="66" height="19" rx="4" fill="#F6F2EA" stroke="#BFD9D0" stroke-width="1" />
+      <text x="1047" y="156" text-anchor="middle" fill="#196752" font-family="Consolas, monospace" font-size="10" font-weight="700">TLS SQL</text>
+
+      <!-- API -> HF AI -->
+      <path d="M 988 412 L 1052 412 L 1052 440 L 1114 440" stroke="#B27A14" stroke-width="2.2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrowOchre)" />
+      <rect x="1016" y="388" width="76" height="19" rx="4" fill="#F6F2EA" stroke="#E5D09D" stroke-width="1" />
+      <text x="1054" y="401" text-anchor="middle" fill="#8C5D08" font-family="Consolas, monospace" font-size="10" font-weight="700">opt. HTTPS</text>
+    </svg>
+  </div>
+
+  <div class="footer">
+    <div class="legend">
+      <span><i class="dot" style="background:#C44D2C;"></i>Client / UI Request</span>
+      <span><i class="dot" style="background:#12262E;"></i>PaaS Edge &amp; Compute</span>
+      <span><i class="dot" style="background:#196752;"></i>Managed DBaaS (PostgreSQL)</span>
+      <span><i class="dot" style="background:#B27A14;"></i>Optional Free AI API</span>
+    </div>
+    <div>ABES Engineering College, Ghaziabad · Dept. of CSE · Diagram v1.0</div>
+  </div>
+</div>
+</body>
+</html>
